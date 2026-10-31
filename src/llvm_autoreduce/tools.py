@@ -92,7 +92,7 @@ def _clone(url, dest):
 @retry(**GIT_RETRY)
 def _fetch(path, remote, branch):
     log.info("fetching %s/%s in %s", remote, branch, path)
-    _run_git(["fetch", remote, branch], cwd=path)
+    _run_git(["fetch", "--tags", remote, branch], cwd=path)
 
 
 def _sync_git():
