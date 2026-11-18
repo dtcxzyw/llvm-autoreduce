@@ -27,6 +27,8 @@ checkout_and_build_llvm() {
         -DBUILD_SHARED_LIBS=ON \
         -G Ninja \
         -DLLVM_ENABLE_PROJECTS=clang \
+        -DCLANG_ENABLE_CIR=OFF \
+        -DCLANG_ENABLE_STATIC_ANALYZER=OFF \
         -DLLVM_ENABLE_ASSERTIONS=ON \
         -DLLVM_INCLUDE_EXAMPLES=OFF \
         -DLLVM_ENABLE_WARNINGS=OFF \
