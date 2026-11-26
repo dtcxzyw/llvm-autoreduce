@@ -1803,9 +1803,13 @@ def _check_bisect_result(llvm_issue_id):
         commit_sha, version = _pick_bisect_sha(comments, _determine_regression_version)
         if version:
             log.info("issue=%d bisect found SHA: %s", llvm_issue_id, commit_sha)
-            label = f"regression:{version}"
-            github.add_labels_to_issue(llvm_issue_id, [label])
-            log.info("issue=%d labeled %s", llvm_issue_id, label)
+            existing = github.get_issue_labels(llvm_issue_id)
+            if any(label.startswith("regression:") for label in existing):
+                log.info("issue=%d already has a regression label, skipping", llvm_issue_id)
+            else:
+                label = f"regression:{version}"
+                github.add_labels_to_issue(llvm_issue_id, [label])
+                log.info("issue=%d labeled %s", llvm_issue_id, label)
             github.add_issue_to_project(llvm_issue_id)
             _bisect_tracker.pop(llvm_issue_id, None)
             return
