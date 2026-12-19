@@ -1643,7 +1643,7 @@ def reprocess_issue(issue):
         if "slp-vectorizer" in reducer_args:
             labels.add("llvm:SLPVectorizer")
         if "loop-vectorize" in reducer_args:
-            labels.add("vectorizers")
+            labels.add("llvm:loopvectorize")
     existing = github.get_issue_labels(issue_id)
     for label in ("crash", "new issue", "clang"):
         if label in existing:
