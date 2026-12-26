@@ -1,5 +1,8 @@
 # llvm-autoreduce
 
+> [!NOTE]
+> Temporarily unavailable due to lack of computational resources.
+
 Automated LLVM bug reproducer reduction tool. Watches the [llvm/llvm-project](https://github.com/llvm/llvm-project) issue tracker for crash and miscompilation reports, then automatically reduces them using `opt-bisect-limit` and `llvm-reduce`. Reduced results are submitted to [dtcxzyw/llvm-autoreduce](https://github.com/dtcxzyw/llvm-autoreduce).
 
 ## Pipeline
